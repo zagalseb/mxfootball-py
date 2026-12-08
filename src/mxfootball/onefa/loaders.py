@@ -16,6 +16,30 @@ def load_onefa_teams() -> pd.DataFrame:
     return pd.read_parquet(f"{RAW_BASE}/onefa/teams/onefa_teams.parquet")
 
 
+def load_onefa_schedule(temporadas=None) -> pd.DataFrame:
+    """Calendario y resultados de la ONEFA: una fila por partido.
+
+    Args:
+        temporadas: una temporada (2026), una lista ([2025, 2026]) o None para todas.
+
+    Columnas: season, week, season_type ('regular' / 'postseason'), round
+    (Cuartos de final, Semifinal, Final), week_order (orden para ordenar
+    semanas y rondas), game_id, game_slug, date, kickoff, status, aprobado,
+    home_team_id, away_team_id (los mismos id de load_onefa_teams), home_team,
+    away_team, home_abbr, away_abbr, home_score, away_score, margin,
+    winner_team_id, conference_game, venue, has_pbp (hay play-by-play),
+    has_box (hay estadisticas del juego).
+
+    No incluye juegos de prueba.
+    """
+    df = pd.read_parquet(f"{RAW_BASE}/onefa/schedule/onefa_schedule.parquet")
+    if temporadas is not None:
+        if isinstance(temporadas, (int, str)):
+            temporadas = [temporadas]
+        df = df[df["season"].isin([str(t) for t in temporadas])].reset_index(drop=True)
+    return df
+
+
 def load_onefa_pbp(temporadas, preview: bool = False) -> pd.DataFrame:
     """Play-by-play de la ONEFA: una fila por jugada.
 
