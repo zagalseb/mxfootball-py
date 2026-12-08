@@ -1,24 +1,27 @@
-# onefa-py
+# mxfootball
 
-Cargadores de datos de la ONEFA (Liga Mayor) para Python.
-Los datos viven en [`onefa-data`](https://github.com/zagalseb/onefa-data).
+Datos de futbol americano en Mexico para Python. Cada liga es un submodulo:
+`mxfootball.onefa` (ya disponible) y despues `mxfootball.lfa`.
+Los datos viven en [`mxfootball-data`](https://github.com/zagalseb/mxfootball-data).
+Inspirado en `sportsdataverse-py`.
 
 ## Instalar
 
 ```bash
-pip install git+https://github.com/zagalseb/onefa-py
+pip install mxfootball
 ```
 
 En Colab, en la primera celda:
 
 ```python
-!pip install -q git+https://github.com/zagalseb/onefa-py
+!pip install -q mxfootball
 ```
 
 ## Usar
 
 ```python
-from onefa import load_onefa_teams
+from mxfootball import load_onefa_teams
+# o: from mxfootball.onefa import load_onefa_teams
 
 teams = load_onefa_teams()
 teams[["id", "nombre_corto", "abreviatura", "color_primario"]].head()
@@ -28,14 +31,21 @@ teams[["id", "nombre_corto", "abreviatura", "color_primario"]].head()
 
 | Funcion | Devuelve |
 |---|---|
-| `load_onefa_teams()` | DataFrame con los equipos (una fila por equipo) |
+| `load_onefa_teams()` | DataFrame con los equipos de la ONEFA (una fila por equipo) |
 
-Las siguientes (calendario, rosters, jugadas) se agregan con el mismo patron.
+Las siguientes (calendario, rosters, play-by-play) se agregan con el mismo patron:
+`load_<liga>_<dato>()`, por ejemplo `load_onefa_pbp(temporada)`.
 
-## Actualizar a la ultima version
+## Actualizar
 
 ```bash
-pip install --upgrade --force-reinstall git+https://github.com/zagalseb/onefa-py
+pip install --upgrade mxfootball
 ```
 
-Los datos se leen de GitHub cada vez que corres la funcion, asi que un cambio en `onefa-data` aparece sin reinstalar el paquete (GitHub puede tardar unos minutos en refrescar su cache).
+Los datos se leen de GitHub cada vez que corres la funcion, asi que un cambio en
+`mxfootball-data` aparece sin reinstalar el paquete. Solo hay que actualizar el
+paquete cuando salen funciones nuevas.
+
+## Antes se llamaba `onefa-py`
+
+`from onefa import load_onefa_teams` pasa a ser `from mxfootball import load_onefa_teams`.

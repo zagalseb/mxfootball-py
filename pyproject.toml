@@ -3,15 +3,19 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "onefa-py"
+name = "mxfootball"
 version = "0.1.0"
-description = "Cargadores de datos de la ONEFA (Liga Mayor) para Python"
+description = "Datos de futbol americano en Mexico (ONEFA, LFA) para Python"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
     "pandas>=1.5",
     "pyarrow>=10",
 ]
+
+[project.urls]
+Homepage = "https://github.com/zagalseb/mxfootball-py"
+Datos = "https://github.com/zagalseb/mxfootball-data"
 
 [tool.setuptools.packages.find]
 where = ["src"]

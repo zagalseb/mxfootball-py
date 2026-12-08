@@ -1,6 +1,6 @@
 import pandas as pd
 
-BASE = "https://raw.githubusercontent.com/zagalseb/onefa-data/main"
+from ..config import RAW_BASE
 
 
 def load_onefa_teams() -> pd.DataFrame:
@@ -11,4 +11,4 @@ def load_onefa_teams() -> pd.DataFrame:
     color_primario_texto, color_secundario, color_secundario_texto,
     estadio, estadio_lat, estadio_lng.
     """
-    return pd.read_parquet(f"{BASE}/teams/onefa_teams.parquet")
+    return pd.read_parquet(f"{RAW_BASE}/onefa/teams/onefa_teams.parquet")
