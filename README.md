@@ -32,9 +32,22 @@ teams[["id", "nombre_corto", "abreviatura", "color_primario"]].head()
 | Funcion | Devuelve |
 |---|---|
 | `load_onefa_teams()` | DataFrame con los equipos de la ONEFA (una fila por equipo) |
+| `load_onefa_pbp(temporadas, preview=False)` | Play-by-play de la ONEFA, una fila por jugada. `preview=True` incluye juegos todavia no aprobados |
 
-Las siguientes (calendario, rosters, play-by-play) se agregan con el mismo patron:
-`load_<liga>_<dato>()`, por ejemplo `load_onefa_pbp(temporada)`.
+Las siguientes (calendario, rosters) se agregan con el mismo patron: `load_<liga>_<dato>()`.
+
+### Play-by-play
+
+```python
+from mxfootball import load_onefa_pbp
+
+pbp = load_onefa_pbp(2026)
+pbp[["game_slug", "period", "clock", "pos_team", "down", "distance",
+     "yardline_100", "type_text", "yards", "net_yards", "text"]].head()
+```
+
+`yards` es lo que avanzo la jugada y `net_yards` el cambio de linea de scrimmage
+hasta la siguiente (definicion de PFF). Reglas: [docs/net_yards.md](https://github.com/zagalseb/mxfootball-data/blob/main/docs/net_yards.md).
 
 ## Actualizar
 

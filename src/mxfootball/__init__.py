@@ -6,7 +6,7 @@ Las funciones mas usadas tambien se pueden importar desde la raiz:
     from mxfootball import load_onefa_teams
 """
 from . import onefa
-from .onefa import load_onefa_teams
+from .onefa import load_onefa_pbp, load_onefa_teams
 
-__all__ = ["onefa", "load_onefa_teams"]
-__version__ = "0.2.0"
+__all__ = ["onefa", "load_onefa_teams", "load_onefa_pbp"]
+__version__ = "0.3.0"
