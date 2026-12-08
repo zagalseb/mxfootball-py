@@ -16,28 +16,49 @@ def load_onefa_teams() -> pd.DataFrame:
     return pd.read_parquet(f"{RAW_BASE}/onefa/teams/onefa_teams.parquet")
 
 
-def load_onefa_schedule(temporadas=None) -> pd.DataFrame:
-    """Calendario y resultados de la ONEFA: una fila por partido.
+def _filtrar_temporadas(df: pd.DataFrame, temporadas) -> pd.DataFrame:
+    if temporadas is None:
+        return df
+    if isinstance(temporadas, (int, str)):
+        temporadas = [temporadas]
+    return df[df["season"].isin([str(t) for t in temporadas])].reset_index(drop=True)
+
+
+def load_onefa_schedule(temporadas=None, league="ONEFA") -> pd.DataFrame:
+    """Calendario y resultados de la ONEFA desde 2018: una fila por partido.
 
     Args:
-        temporadas: una temporada (2026), una lista ([2025, 2026]) o None para todas.
+        temporadas: una temporada (2026), una lista ([2024, 2025]) o None para todas.
+        league: "ONEFA" (por defecto), "CONADEIP" (los equipos que jugaron ahi
+            en 2018-2019) o None para ambas.
 
-    Columnas: season, week, season_type ('regular' / 'postseason'), round
-    (Cuartos de final, Semifinal, Final), week_order (orden para ordenar
-    semanas y rondas), game_id, game_slug, date, kickoff, status, aprobado,
-    home_team_id, away_team_id (los mismos id de load_onefa_teams), home_team,
-    away_team, home_abbr, away_abbr, home_score, away_score, margin,
-    winner_team_id, conference_game, venue, has_pbp (hay play-by-play),
-    has_box (hay estadisticas del juego).
+    Columnas:
+        season, league, conferencia (14 Grandes, Nacional, Jacinto Licea, Liga Mayor...),
+        nivel (1 = conferencia principal, 2 = Nacional), week, week_order, season_type
+        ('regular' / 'postseason'), round (Wild Card, Cuartos de final, Semifinal, Final),
+        date, time, game_id y game_slug (solo juegos capturados), status, aprobado,
+        home_team_id, away_team_id (los id de load_onefa_teams), home_team, away_team,
+        home_abbr, away_abbr, home_score, away_score, margin, winner_team_id,
+        home_conferencia, away_conferencia, home_grupo, away_grupo, conference_game,
+        group_game, venue, neutral, notes, has_pbp, has_box,
+        source ('covercero' = capturado; 'historico' = Liga Mayor WIKI).
 
-    No incluye juegos de prueba.
+    No incluye juegos de prueba. No hay temporada 2020.
     """
     df = pd.read_parquet(f"{RAW_BASE}/onefa/schedule/onefa_schedule.parquet")
-    if temporadas is not None:
-        if isinstance(temporadas, (int, str)):
-            temporadas = [temporadas]
-        df = df[df["season"].isin([str(t) for t in temporadas])].reset_index(drop=True)
-    return df
+    if league is not None:
+        df = df[df["league"] == league]
+    return _filtrar_temporadas(df.reset_index(drop=True), temporadas)
+
+
+def load_onefa_team_seasons(temporadas=None) -> pd.DataFrame:
+    """Liga, conferencia y grupo de cada equipo en cada temporada desde 2018.
+
+    Columnas: season, team_id (id de load_onefa_teams), league (ONEFA / CONADEIP),
+    conferencia, nivel (1 = principal, 2 = Nacional), grupo.
+    """
+    df = pd.read_parquet(f"{RAW_BASE}/onefa/team_seasons/onefa_team_seasons.parquet")
+    return _filtrar_temporadas(df, temporadas)
 
 
 def load_onefa_pbp(temporadas, preview: bool = False) -> pd.DataFrame:

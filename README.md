@@ -32,7 +32,8 @@ teams[["id", "nombre_corto", "abreviatura", "color_primario"]].head()
 | Funcion | Devuelve |
 |---|---|
 | `load_onefa_teams()` | DataFrame con los equipos de la ONEFA (una fila por equipo) |
-| `load_onefa_schedule(temporadas=None)` | Calendario y resultados, una fila por partido (regular y postemporada) |
+| `load_onefa_team_seasons(temporadas=None)` | Liga, conferencia y grupo de cada equipo por temporada (desde 2018) |
+| `load_onefa_schedule(temporadas=None, league="ONEFA")` | Calendario y resultados desde 2018, una fila por partido. `league="CONADEIP"` para los juegos de CONADEIP 2018-2019 |
 | `load_onefa_pbp(temporadas, preview=False)` | Play-by-play de la ONEFA, una fila por jugada. `preview=True` incluye juegos todavia no aprobados |
 
 Las siguientes (rosters, box scores) se agregan con el mismo patron: `load_<liga>_<dato>()`.
