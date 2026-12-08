@@ -9,4 +9,4 @@ from . import onefa
 from .onefa import load_onefa_teams
 
 __all__ = ["onefa", "load_onefa_teams"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
