@@ -1,7 +1,7 @@
 # mxfootball
 
 Datos de futbol americano en Mexico para Python. Cada liga es un submodulo:
-`mxfootball.onefa` (ya disponible) y despues `mxfootball.lfa`.
+`mxfootball.onefa` y `mxfootball.lfa`.
 Los datos viven en [`mxfootball-data`](https://github.com/zagalseb/mxfootball-data).
 Inspirado en `sportsdataverse-py`.
 
@@ -34,6 +34,9 @@ teams[["id", "nombre_corto", "abreviatura", "color_primario"]].head()
 | `load_onefa_teams()` | DataFrame con los equipos de la ONEFA (una fila por equipo) |
 | `load_onefa_team_seasons(temporadas=None)` | Liga, conferencia y grupo de cada equipo por temporada (desde 2018) |
 | `load_onefa_schedule(temporadas=None, league="ONEFA")` | Calendario y resultados desde 2018, una fila por partido. `league="CONADEIP"` para los juegos de CONADEIP 2018-2019 |
+| `load_lfa_teams(activos=False)` | Franquicias de la LFA con su nombre y logo actuales |
+| `load_lfa_team_identities(temporada=None)` | Nombre, abreviatura y logo de cada franquicia por etapa (p. ej. Fundidores 2017-2024 → Osos 2025-) |
+| `load_lfa_schedule(temporadas=None)` | Resultados de la LFA desde 2016, una fila por partido |
 | `load_onefa_pbp(temporadas, preview=False)` | Play-by-play de la ONEFA, una fila por jugada. `preview=True` incluye juegos todavia no aprobados |
 
 Las siguientes (rosters, box scores) se agregan con el mismo patron: `load_<liga>_<dato>()`.
