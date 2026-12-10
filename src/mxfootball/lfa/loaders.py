@@ -70,3 +70,21 @@ def load_lfa_schedule(temporadas=None) -> pd.DataFrame:
     """
     df = pd.read_parquet(f"{RAW_BASE}/lfa/schedule/lfa_schedule.parquet")
     return _filtrar_temporadas(df, temporadas)
+
+
+def load_lfa_draft(temporadas=None) -> pd.DataFrame:
+    """Draft de la LFA: una fila por seleccion.
+
+    Args:
+        temporadas: un draft (2027), una lista o None para todos.
+
+    Columnas: season, round, pick, team_id (id de load_lfa_teams), team,
+    team_abbr, position, player_name, college (escuela como viene en la
+    fuente), college_team_id (id de la escuela en load_onefa_teams; vacio si
+    esta por confirmar).
+
+    Ejemplo, picks por escuela de la ONEFA:
+        load_lfa_draft(2027).merge(load_onefa_teams(), left_on="college_team_id", right_on="id")
+    """
+    df = pd.read_parquet(f"{RAW_BASE}/lfa/draft/lfa_draft.parquet")
+    return _filtrar_temporadas(df, temporadas)

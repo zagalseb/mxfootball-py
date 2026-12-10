@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/mxfootball/__init__.py
+src/mxfootball/config.py
+src/mxfootball.egg-info/PKG-INFO
+src/mxfootball.egg-info/SOURCES.txt
+src/mxfootball.egg-info/dependency_links.txt
+src/mxfootball.egg-info/requires.txt
+src/mxfootball.egg-info/top_level.txt
+src/mxfootball/lfa/__init__.py
+src/mxfootball/lfa/loaders.py
+src/mxfootball/onefa/__init__.py
+src/mxfootball/onefa/loaders.py
